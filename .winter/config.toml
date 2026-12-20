@@ -1,3 +1,5 @@
+enable-legacy-winter = true
+
 main_branch = "master"
 
 # Workspace service-namespace prefix. Injected to every service provider as
@@ -62,15 +64,6 @@ WDV_RABBITMQ_MGMT_PORT = "${WINTER_WORKSPACE_PORT_BASE+2}"
 # publishes wdv-postgres on it; the pre-computed value also lets the compose
 # `${WDV_POSTGRES_PORT}` ref work (compose does no arithmetic of its own).
 WDV_POSTGRES_PORT      = "${WINTER_WORKSPACE_PORT_BASE+3}"
-
-# Two service providers, bound explicitly. tmux runs the from-source services
-# (shell, api, web, worker); winter-service-docker runs the dockerized
-# daemons (workspace-shared db + rabbitmq). Order is the `up` fan-out order —
-# docker first so the db/broker are up before the tmux api/worker that need them
-# (`up <env>` ensures the workspace scope first regardless). Service names are
-# globally unique across providers, so logs/restart route to the right one.
-[capabilities]
-service = ["winter-service-docker", "winter-service-tmux"]
 
 [core_checks.file_size]
 injected_bytes = 100000
@@ -149,6 +142,8 @@ name = "winter-github"
 url = "git@github.com:paul-gross/winter-github.git"
 path = ".winter/ext/github"
 
+# Python discovers both service extensions and reads .winter/config/winter-service-*.
+# Rust reads the copies in .winter/config/service-*: edit both together.
 [[standalone_repository]]
 name = "winter-service-tmux"
 url = "git@github.com:paul-gross/winter-service-tmux.git"

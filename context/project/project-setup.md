@@ -39,10 +39,13 @@ their volumes) belong to the workspace scope — `winter service down workspace`
 
 ## Service orchestration
 
-Two providers, bound together under `[capabilities]` in `.winter/config.toml`. The from-source services (shell,
-api, web, worker) are declared in the winter-service-tmux
+The Python CLI discovers the Docker and tmux extensions implicitly and reads `.winter/config/winter-service-docker`
+and `winter-service-tmux`. The Rust CLI reads the copies in `.winter/config/service-docker` and `service-tmux`. Make
+every edit in both, so the copies stay identical.
+
+The from-source services (shell, api, web, worker) are declared in the winter-service-tmux
 [`config.toml`](../../.winter/config/winter-service-tmux/config.toml) +
-[`layout-hook.sh`](../../.winter/config/winter-service-tmux/layout-hook.sh); the dockerized daemons (per-env Postgres
+[`layout-hook.sh`](../../.winter/config/winter-service-tmux/layout-hook.sh); the dockerized daemons (workspace Postgres
 `db`, workspace RabbitMQ) in the
 [winter-service-docker manifest](../../.winter/config/winter-service-docker/config.toml). Drive them together with
 `winter service up <env>` (both providers fan out, docker first); see `winter-service-tmux:/index.md` for the

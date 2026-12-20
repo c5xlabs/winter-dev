@@ -71,9 +71,7 @@ log = "pane"
 # its owning provider (winter-service-docker here). tmux stays a viewport onto the
 # service contract rather than reaching past it to raw `docker logs`; `-f` follow
 # is legal because each pattern resolves to a single owning provider.
-# winter-service-docker is listed first in [capabilities], so it starts the
-# containers before this tmux scope — the containers exist by the time these panes
-# run. The `while … sleep 1` wrapper re-attaches if a container is not up yet or
+# Docker starts before tmux. The `while … sleep 1` wrapper re-attaches if a container is not up yet or
 # restarts (winter service logs exits when the stream ends). log = "pane": display
 # only, no redundant file capture. Pane geometry is created by workspace-layout-hook.sh.
 

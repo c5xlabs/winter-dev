@@ -11,3 +11,6 @@
 
 # User/machine-specific overrides imported from AGENTS.md
 /AGENTS.local.md
+
+# Lock the winter launcher creates when it runs the Python CLI
+/tools/winter-cli/.venv.winter-launch.lock
