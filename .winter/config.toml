@@ -99,6 +99,10 @@ name = "winter-test-service"
 url = "git@github.com:paul-gross/winter-test-service.git"
 
 [[project_repository]]
+name = "winter-nvim"
+url = "git@github.com:paul-gross/winter-nvim.git"
+
+[[project_repository]]
 name = "blizzard-product"
 url = "git@github.com:paul-gross/blizzard-product.git"
 

@@ -18,6 +18,7 @@ Declared in `.winter/config.toml` and managed by `winter ws init`:
 - **[winter-context-planning](https://github.com/c5xlabs/winter-context-planning)** — product and engineering planning
   governance
 - **[winter-test-service](https://github.com/paul-gross/winter-test-service)** — full-stack service fixture
+- **[winter-nvim](https://github.com/paul-gross/winter-nvim)** — Neovim integration for winter workspaces
 - **[blizzard-product](https://github.com/paul-gross/blizzard-product)** — Winter Fleet product planning
 - **[winter-workspace](https://github.com/paul-gross/winter)** — the legacy workspace framework (Python CLI, workspace
   skills, docs)
