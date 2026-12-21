@@ -109,9 +109,7 @@ url = "git@github.com:paul-gross/blizzard-product.git"
 [[project_repository]]
 name = "winter-workspace"
 url = "git@github.com:paul-gross/winter.git"
-# The Rust rewrite lands on `rust-cli`; `master` stays the Python line forked
-# workspaces rebase onto, so this workspace treats `rust-cli` as the main branch.
-main_branch = "rust-cli"
+main_branch = "master"
 
 [[project_repository]]
 name = "legacy-winter-context"
@@ -175,8 +173,7 @@ path = ".winter/ext/service-process-compose"
 [[provision.dependency]]
 scope = "feature-environment"
 project = "winter-workspace"
-# Tolerates both layouts: the Python tool on `master`, and the Rust crate on `rust-cli`.
-apply = "if [ -d tools/winter-cli ]; then (cd tools/winter-cli && uv sync); fi; if [ -f Cargo.toml ]; then cargo fetch; fi"
+apply = "cargo fetch"
 
 [[provision.dependency]]
 scope = "feature-environment"
