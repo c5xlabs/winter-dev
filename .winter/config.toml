@@ -69,56 +69,14 @@ WDV_POSTGRES_PORT      = "${WINTER_WORKSPACE_PORT_BASE+3}"
 injected_bytes = 100000
 reference_bytes = 100000
 
-[[project_repository]]
-name = "winter"
-url = "git@github.com:c5xlabs/winter.git"
-
-[[project_repository]]
-name = "winter-planning"
-url = "git@github.com:c5xlabs/winter-planning.git"
-
 [[standalone_repository]]
 name = "winter-context-planning"
 url = "git@github.com:c5xlabs/winter-context-planning.git"
 path = ".winter/ext/context-planning"
 
-[[project_repository]]
-name = "winter-strategy"
-url = "git@github.com:c5xlabs/winter-strategy.git"
-
-[[project_repository]]
-name = "winter-context"
-url = "git@github.com:c5xlabs/winter-context.git"
-
-[[project_repository]]
-name = "winter-context-planning"
-url = "git@github.com:c5xlabs/winter-context-planning.git"
-
-[[project_repository]]
-name = "winter-test-service"
-url = "git@github.com:paul-gross/winter-test-service.git"
-
-[[project_repository]]
-name = "winter-nvim"
-url = "git@github.com:paul-gross/winter-nvim.git"
-
-[[project_repository]]
-name = "blizzard-product"
-url = "git@github.com:paul-gross/blizzard-product.git"
-
-[[project_repository]]
-name = "winter-workspace"
-url = "git@github.com:c5xlabs/winter-workspace.git"
-main_branch = "master"
-
-[[project_repository]]
-name = "legacy-winter-context"
-url = "git@github.com:paul-gross/winter-context.git"
-extension = false
-
 [[standalone_repository]]
 name = "winter-canon"
-url = "git@github.com:paul-gross/winter-canon.git"
+url = "git@github.com:c5xlabs/winter-canon.git"
 path = ".winter/ext/canon"
 
 [[standalone_repository]]
@@ -141,7 +99,7 @@ path = ".winter/ext/usage"
 
 [[standalone_repository]]
 name = "winter-github"
-url = "git@github.com:paul-gross/winter-github.git"
+url = "git@github.com:c5xlabs/winter-github.git"
 path = ".winter/ext/github"
 
 # Python discovers both service extensions and reads .winter/config/winter-service-*.
@@ -160,6 +118,44 @@ path = ".winter/ext/service-docker"
 name = "winter-service-process-compose"
 url = "git@github.com:paul-gross/winter-service-process-compose.git"
 path = ".winter/ext/service-process-compose"
+
+[[project_repository]]
+name = "winter"
+url = "git@github.com:c5xlabs/winter.git"
+
+[[project_repository]]
+name = "winter-workspace"
+url = "git@github.com:c5xlabs/winter-workspace.git"
+main_branch = "master"
+
+[[project_repository]]
+name = "winter-planning"
+url = "git@github.com:c5xlabs/winter-planning.git"
+
+[[project_repository]]
+name = "winter-strategy"
+url = "git@github.com:c5xlabs/winter-strategy.git"
+
+[[project_repository]]
+name = "winter-context"
+url = "git@github.com:c5xlabs/winter-context.git"
+
+[[project_repository]]
+name = "winter-context-planning"
+url = "git@github.com:c5xlabs/winter-context-planning.git"
+
+[[project_repository]]
+name = "winter-test-service"
+url = "git@github.com:c5xlabs/winter-test-service.git"
+
+[[project_repository]]
+name = "winter-nvim"
+url = "git@github.com:c5xlabs/winter-nvim.git"
+
+[[project_repository]]
+name = "legacy-winter-context"
+url = "git@github.com:paul-gross/winter-context.git"
+extension = false
 
 # ===========================================================================
 # Provisioning — `winter provision <env>` lifecycle handlers

@@ -43,7 +43,7 @@ A bare `#21` there silently targets the commit's repo and leaves the real issue 
 
 ## GitHub issues
 
-Every `paul-gross/winter*` repo carries the canonical label set owned by `winter-github:/context/gh-cli.md` (§
+Every winter-ecosystem repo carries the canonical label set owned by `winter-github:/context/gh-cli.md` (§
 Bootstrapping the canonical label set). `c5xlabs/winter-workspace` is the reference repo — when label drift is
 suspected, diff against it. When creating a new winter-ecosystem repo on GitHub, bootstrap the full set before filing
 its first issue.

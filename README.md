@@ -17,9 +17,8 @@ Declared in `.winter/config.toml` and managed by `winter ws init`:
 - **[winter-context](https://github.com/c5xlabs/winter-context)** — shared engineering governance
 - **[winter-context-planning](https://github.com/c5xlabs/winter-context-planning)** — product and engineering planning
   governance
-- **[winter-test-service](https://github.com/paul-gross/winter-test-service)** — full-stack service fixture
-- **[winter-nvim](https://github.com/paul-gross/winter-nvim)** — Neovim integration for winter workspaces
-- **[blizzard-product](https://github.com/paul-gross/blizzard-product)** — Winter Fleet product planning
+- **[winter-test-service](https://github.com/c5xlabs/winter-test-service)** — full-stack service fixture
+- **[winter-nvim](https://github.com/c5xlabs/winter-nvim)** — Neovim integration for winter workspaces
 - **[winter-workspace](https://github.com/c5xlabs/winter-workspace)** — the workspace framework (Rust CLI)
 - **[legacy-winter-context](https://github.com/paul-gross/winter-context)** — legacy Python conventions, exemplars,
   README guide; retained for development, not installed as governance
@@ -31,12 +30,12 @@ identities. Project source checkouts live in `projects/<name>/`; development hap
 
 Standalone repos in `.winter/config.toml` are installed once under `.winter/ext/`, not worktreed per feature:
 
-- **[winter-canon](https://github.com/paul-gross/winter-canon)** — universal harness conventions
+- **[winter-canon](https://github.com/c5xlabs/winter-canon)** — universal harness conventions
 - **[winter-context](https://github.com/c5xlabs/winter-context)** — shared engineering governance
 - **[winter-planning](https://github.com/c5xlabs/winter-planning)** — suite product planning
 - **[winter-context-planning](https://github.com/c5xlabs/winter-context-planning)** — product and engineering planning
   governance
-- **[winter-github](https://github.com/paul-gross/winter-github)** — GitHub issue tooling
+- **[winter-github](https://github.com/c5xlabs/winter-github)** — GitHub issue tooling
 - **[blizzard-usage](https://github.com/paul-gross/blizzard-usage)** — guidance for using Blizzard from this workspace
 - **[winter-service-tmux](https://github.com/paul-gross/winter-service-tmux)** — tmux service orchestration
 - **[winter-service-docker](https://github.com/paul-gross/winter-service-docker)** — Docker service orchestration
