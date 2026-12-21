@@ -108,7 +108,7 @@ url = "git@github.com:paul-gross/blizzard-product.git"
 
 [[project_repository]]
 name = "winter-workspace"
-url = "git@github.com:paul-gross/winter.git"
+url = "git@github.com:c5xlabs/winter-workspace.git"
 main_branch = "master"
 
 [[project_repository]]

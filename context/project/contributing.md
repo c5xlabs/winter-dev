@@ -44,16 +44,17 @@ A bare `#21` there silently targets the commit's repo and leaves the real issue 
 ## GitHub issues
 
 Every `paul-gross/winter*` repo carries the canonical label set owned by `winter-github:/context/gh-cli.md` (§
-Bootstrapping the canonical label set). `paul-gross/winter` is the reference repo — when label drift is suspected, diff
-against it. When creating a new winter-ecosystem repo on GitHub, bootstrap the full set before filing its first issue.
+Bootstrapping the canonical label set). `c5xlabs/winter-workspace` is the reference repo — when label drift is
+suspected, diff against it. When creating a new winter-ecosystem repo on GitHub, bootstrap the full set before filing
+its first issue.
 
 ## Publishing planning work
 
 Planning work in `winter-planning` is published to the GitHub repo of the code project that builds it. Read that repo
 from the project's `url` in `.winter/config.toml`. Don't guess it from the project name. The `workspace` planning
-project is built in `winter-workspace`, and that repo is **`paul-gross/winter`**. So its epics and slices are published
-there and recorded as `external: github:paul-gross/winter#N`. The `c5xlabs/winter-workspace` ids in the planning README
-only illustrate the notation. They are not a target.
+project is built in `winter-workspace`, and that repo is **`c5xlabs/winter-workspace`**. So its epics and slices are
+published there and recorded as `external: github:c5xlabs/winter-workspace#N`. Records made before the repository moved
+name `paul-gross/winter#N`; GitHub redirects them, so leave them as they are.
 
 ## Pre-commit checks
 

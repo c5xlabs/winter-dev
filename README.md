@@ -20,8 +20,7 @@ Declared in `.winter/config.toml` and managed by `winter ws init`:
 - **[winter-test-service](https://github.com/paul-gross/winter-test-service)** — full-stack service fixture
 - **[winter-nvim](https://github.com/paul-gross/winter-nvim)** — Neovim integration for winter workspaces
 - **[blizzard-product](https://github.com/paul-gross/blizzard-product)** — Winter Fleet product planning
-- **[winter-workspace](https://github.com/paul-gross/winter)** — the legacy workspace framework (Python CLI, workspace
-  skills, docs)
+- **[winter-workspace](https://github.com/c5xlabs/winter-workspace)** — the workspace framework (Rust CLI)
 - **[legacy-winter-context](https://github.com/paul-gross/winter-context)** — legacy Python conventions, exemplars,
   README guide; retained for development, not installed as governance
 
@@ -90,10 +89,11 @@ the Python code that runs is different.
 
 ## What this is *not*
 
-This repo isn't the winter framework. It is a fork of [`winter`](https://github.com/paul-gross/winter) (upstream remote:
-`winter`) plus one workspace-configuration commit, and it uses winter to develop winter — every change to the framework
-or its extensions flows through a feature worktree here. Pull framework updates with the `update` skill (rebases onto
-`winter/master`).
+This repo isn't the winter framework. It began as a fork of the Python `winter` plus one workspace-configuration commit,
+and it uses winter to develop winter — every change to the framework or its extensions flows through a feature worktree
+here. Framework updates ended with the final Python version, kept as the `python-cli` branch of
+[`c5xlabs/winter-workspace`](https://github.com/c5xlabs/winter-workspace), so this repo no longer pulls from an
+upstream.
 
 It replaces `paul-gross/winter-workspace`, which is left as is. The two can sit side by side: this one uses service
 prefix `wdv` and ports from 6000.
