@@ -241,3 +241,8 @@ doc-references = [
   "context/winter/setup/service-discovery.md",
   "context/winter/setup/service-orchestration.md",
 ]
+
+[lint.ignore.repo."winter-planning".checks]
+# Its plans describe files in other repositories, often at paths that a later
+# slice moves, so a raw path there is a description and not a pointer to follow.
+path-notation = "**"
