@@ -1,0 +1,16 @@
+# Local-only winter config (git identity, machine-specific overrides)
+/.winter/config.local.toml
+
+# Machine-local env-index registry — never committed (tracks index assignments per machine)
+/.winter/state.toml
+/.winter/workflows/
+/.winter/retrospectives/
+
+# Auto-managed by `winter workspace setup` — extension list imported from AGENTS.md
+/AGENTS.winter.md
+
+# User/machine-specific overrides imported from AGENTS.md
+/AGENTS.local.md
+
+# Records the fleet runner keeps beside the environments it prepares
+/.blizzard-manifests/

@@ -1,0 +1,227 @@
+main_branch = "master"
+
+# Workspace service-namespace prefix. Injected to every service provider as
+# WINTER_SERVICE_PREFIX, so tmux sessions are named "wdv-<env>" and the docker
+# provider namespaces on the same "wdv" (as in the wdv-rabbitmq container). A second
+# copy of this workspace on one machine sets its own service_prefix and base_port in
+# .winter/config.local.toml; container names and ports then follow.
+service_prefix = "wdv"
+
+# Per-env port allocation: port base = base_port + index * ports_per_env.
+# 20-per-env spacing (alpha=6020, beta=6040, …). winter-test-service uses
+# the +10/+11/+12 sub-band per env.
+base_port = 6000
+ports_per_env = 20
+
+[versions]
+workspace = "0.1.0-rc.1"
+
+[model_tiers.fable]
+opencode = "openai/gpt-6.2-astra"
+
+[model_tiers.opus]
+opencode = "openai/gpt-6.2-sol"
+
+[model_tiers.sonnet]
+opencode = "openai/gpt-6.1-terra"
+
+[model_tiers.haiku]
+opencode = "openai/gpt-6-luna"
+
+# Env variable bands (see `winter workspace context env/export`).
+# The env-provisioner resolves these per scope and injects them into service
+# providers: workspace scope gets only the workspace band; a feature env gets the
+# workspace band unioned with the feature band (feature wins key collisions).
+
+# Feature-env variables — per-env, on each env's own port base.
+# ${WINTER_PORT_BASE+N} resolves against the env's port base (alpha=6020,
+# beta=6040, …), so each env gets its own ports from one template.
+[env.feature.vars]
+# winter-test-service — web/api ports on this env's +10/+11 sub-band.
+WTS_WEB_PORT = "${WINTER_PORT_BASE+10}"
+WTS_API_PORT = "${WINTER_PORT_BASE+11}"
+# Postgres is a workspace singleton (container <service_prefix>-postgres) on the workspace
+# band — not a per-env container — so the port is the same for every env. Each
+# env connects to its own database + role `wts_<env>` inside that shared
+# instance, carved out by the postgres provision resource below (mirroring the
+# RabbitMQ per-env vhost). WTS_DB_PORT aliases the workspace-band WDV_POSTGRES_PORT
+# (rendered first, already resolved to the +3 band value) rather than re-deriving
+# it; DATABASE_URL then interpolates the env name into the per-env db/user/password.
+WTS_DB_PORT  = "${WDV_POSTGRES_PORT}"
+DATABASE_URL = "postgresql://wts_${WINTER_ENV}:wts_${WINTER_ENV}@localhost:${WTS_DB_PORT}/wts_${WINTER_ENV}"
+
+# Workspace (index-0) variables — shared across the workspace and inherited by
+# every feature env. Reference ${WINTER_WORKSPACE_PORT_BASE+N} (the index-0 band);
+# WINTER_PORT_BASE is intentionally unavailable when rendering this band.
+[env.workspace.vars]
+# Shared RabbitMQ broker (workspace singleton). RABBITMQ_PORT is the app-facing
+# AMQP port (band base+1 = 6001), inherited by every feature env. WDV_RABBITMQ_*
+# are the compose-facing host ports — pre-computed here so workspace-compose.yaml's
+# ${WDV_RABBITMQ_*_PORT} refs resolve to the band value (compose does no arithmetic
+# of its own), the same treatment as WDV_POSTGRES_PORT below.
+RABBITMQ_PORT          = "${WINTER_WORKSPACE_PORT_BASE+1}"
+WDV_RABBITMQ_AMQP_PORT = "${WINTER_WORKSPACE_PORT_BASE+1}"
+WDV_RABBITMQ_MGMT_PORT = "${WINTER_WORKSPACE_PORT_BASE+2}"
+# Shared Postgres singleton host port (workspace band base+3 = 6003). Injected
+# into the docker provider on `service up workspace` so workspace-compose.yaml
+# publishes Postgres on it; the pre-computed value also lets the compose
+# `${WDV_POSTGRES_PORT}` ref work (compose does no arithmetic of its own).
+WDV_POSTGRES_PORT      = "${WINTER_WORKSPACE_PORT_BASE+3}"
+
+[core_checks.file_size]
+injected_bytes = 100000
+reference_bytes = 100000
+
+[[standalone_repository]]
+name = "winter-context-planning"
+url = "git@github.com:c5xlabs/winter-context-planning.git"
+path = ".winter/ext/context-planning"
+
+[[standalone_repository]]
+name = "winter-canon"
+url = "git@github.com:c5xlabs/winter-canon.git"
+path = ".winter/ext/canon"
+
+[[standalone_repository]]
+name = "winter-context"
+url = "git@github.com:c5xlabs/winter-context.git"
+path = ".winter/ext/context"
+
+# Directory keeps the `winter-` prefix: winter-planning has no winter-ext.toml, so
+# its symlink prefix falls back to the directory name, and `planning` is already
+# claimed by winter-context-planning's manifest prefix.
+[[standalone_repository]]
+name = "winter-planning"
+url = "git@github.com:c5xlabs/winter-planning.git"
+path = ".winter/ext/winter-planning"
+
+[[standalone_repository]]
+name = "blizzard-usage"
+url = "git@github.com:c5xlabs/winter-fleet-usage.git"
+path = ".winter/ext/usage"
+
+[[standalone_repository]]
+name = "winter-github"
+url = "git@github.com:c5xlabs/winter-github.git"
+path = ".winter/ext/github"
+
+[[project_repository]]
+name = "winter"
+url = "git@github.com:c5xlabs/winter.git"
+
+[[project_repository]]
+name = "winter-workspace"
+url = "git@github.com:c5xlabs/winter-workspace.git"
+main_branch = "master"
+
+[[project_repository]]
+name = "winter-planning"
+url = "git@github.com:c5xlabs/winter-planning.git"
+
+[[project_repository]]
+name = "winter-context"
+url = "git@github.com:c5xlabs/winter-context.git"
+
+[[project_repository]]
+name = "winter-context-planning"
+url = "git@github.com:c5xlabs/winter-context-planning.git"
+
+[[project_repository]]
+name = "winter-test-service"
+url = "git@github.com:c5xlabs/winter-test-service.git"
+
+[[project_repository]]
+name = "winter-nvim"
+url = "git@github.com:c5xlabs/winter-nvim.git"
+
+[[project_repository]]
+name = "winter-docs"
+url = "git@github.com:paul-gross/winter-docs.git"
+
+[[project_repository]]
+name = "legacy-winter-context"
+url = "git@github.com:paul-gross/winter-context.git"
+extension = false
+
+# ===========================================================================
+# Provisioning — `winter workspace provision <env>` lifecycle handlers
+#
+# Dependency install: one feature-environment handler per project that needs
+# deps. `project = "<name>"` (paul-gross/winter#105) sets cwd to that repo's
+# worktree (<env>/<name>/) with parse-time validation against [[project_repository]]
+# and a hard error if the worktree is missing — preferred over a hand-rolled `cd`.
+# ===========================================================================
+
+[[provision.dependency]]
+scope = "feature-environment"
+project = "winter-workspace"
+apply = "cargo fetch"
+
+[[provision.dependency]]
+scope = "feature-environment"
+project = "winter-test-service"
+apply = "uv sync && (cd web && npm install --no-audit --no-fund)"
+
+# ===========================================================================
+# Per-env RabbitMQ slice — carves a vhost + user `wts-<env>` out of the shared
+# workspace broker (container `<service_prefix>-rabbitmq`, declared scope="workspace" in the
+# docker manifest). `required_services` gates on it being up first; cwd = env
+# root; WINTER_ENV is set. apply is idempotent (skip add_* when present, always
+# re-assert permissions); destroy tolerates already-gone entities.
+# ===========================================================================
+
+[[provision.resource]]
+scope = "feature-environment"
+apply = [
+  "docker exec $WINTER_SERVICE_PREFIX-rabbitmq rabbitmqctl list_vhosts --quiet | grep -qx \"wts-$WINTER_ENV\" || docker exec $WINTER_SERVICE_PREFIX-rabbitmq rabbitmqctl add_vhost \"wts-$WINTER_ENV\"",
+  "docker exec $WINTER_SERVICE_PREFIX-rabbitmq rabbitmqctl list_users --quiet | awk '{print $1}' | grep -qx \"wts-$WINTER_ENV\" || docker exec $WINTER_SERVICE_PREFIX-rabbitmq rabbitmqctl add_user \"wts-$WINTER_ENV\" \"wts-$WINTER_ENV\"",
+  "docker exec $WINTER_SERVICE_PREFIX-rabbitmq rabbitmqctl set_permissions -p \"wts-$WINTER_ENV\" \"wts-$WINTER_ENV\" '.*' '.*' '.*'",
+]
+destroy = [
+  "docker exec $WINTER_SERVICE_PREFIX-rabbitmq rabbitmqctl delete_vhost \"wts-$WINTER_ENV\" || true",
+  "docker exec $WINTER_SERVICE_PREFIX-rabbitmq rabbitmqctl delete_user \"wts-$WINTER_ENV\" || true",
+]
+required_services = ["workspace/rabbitmq"]
+
+# ===========================================================================
+# Per-env Postgres slice — carves a database + role `wts_<env>` out of the
+# shared workspace Postgres (container `<service_prefix>-postgres`, scope="workspace" in the
+# docker manifest), mirroring the RabbitMQ vhost above. `required_services` gates
+# on it being up; WINTER_ENV is set; `wts` is the bootstrap superuser. apply is
+# idempotent (skip CREATE when the role/db already exists); destroy tolerates
+# already-gone entities and force-drops the db to evict live app connections.
+# ===========================================================================
+
+[[provision.resource]]
+scope = "feature-environment"
+apply = [
+  "docker exec $WINTER_SERVICE_PREFIX-postgres psql -U wts -tAc \"SELECT 1 FROM pg_roles WHERE rolname='wts_$WINTER_ENV'\" | grep -q 1 || docker exec $WINTER_SERVICE_PREFIX-postgres psql -U wts -c \"CREATE ROLE wts_$WINTER_ENV LOGIN PASSWORD 'wts_$WINTER_ENV'\"",
+  "docker exec $WINTER_SERVICE_PREFIX-postgres psql -U wts -tAc \"SELECT 1 FROM pg_database WHERE datname='wts_$WINTER_ENV'\" | grep -q 1 || docker exec $WINTER_SERVICE_PREFIX-postgres psql -U wts -c \"CREATE DATABASE wts_$WINTER_ENV OWNER wts_$WINTER_ENV\"",
+]
+destroy = [
+  "docker exec $WINTER_SERVICE_PREFIX-postgres psql -U wts -c \"DROP DATABASE IF EXISTS wts_$WINTER_ENV WITH (FORCE)\" || true",
+  "docker exec $WINTER_SERVICE_PREFIX-postgres psql -U wts -c \"DROP ROLE IF EXISTS wts_$WINTER_ENV\" || true",
+]
+required_services = ["workspace/db"]
+
+# ===========================================================================
+# Lint suppressions the workspace declares on behalf of a repo it cannot fix
+# from here. Repo-owned exemptions belong in that repo's own winter-ext.toml;
+# these are the cases where the finding is an artifact of where the linter
+# stands, not of the repo's content.
+# ===========================================================================
+
+[lint.ignore.repo."winter".checks]
+# License notices are as long as the dependencies make them.
+file-size = "THIRD-PARTY-NOTICES.md"
+
+[lint.ignore.repo."winter-workspace".checks]
+# License notices are as long as the dependencies make them.
+file-size = "THIRD-PARTY-NOTICES.md"
+# A scenario's input, written to break the check it exercises.
+extractability = "scenarios/**"
+
+[lint.ignore.repo."winter-planning".checks]
+# Its plans describe files in other repositories, often at paths that a later
+# slice moves, so a raw path there is a description and not a pointer to follow.
+path-notation = "**"
