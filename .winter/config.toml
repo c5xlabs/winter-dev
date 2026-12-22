@@ -229,7 +229,15 @@ required_services = ["workspace/db"]
 # stands, not of the repo's content.
 # ===========================================================================
 
+[lint.ignore.repo."winter".checks]
+# License notices are as long as the dependencies make them.
+file-size = "THIRD-PARTY-NOTICES.md"
+
 [lint.ignore.repo."winter-workspace".checks]
+# License notices are as long as the dependencies make them.
+file-size = "THIRD-PARTY-NOTICES.md"
+# A scenario's input, written to break the check it exercises.
+extractability = "scenarios/**"
 # The setup skill installs these four into a workspace and links them as
 # `workspace:/context/…` — correct, because they describe the workspace being
 # set up, not winter's own copies. Orphan detection resolves `workspace:` to
