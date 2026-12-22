@@ -37,7 +37,8 @@ Standalone repos in `.winter/config.toml` are installed once under `.winter/ext/
 - **[winter-context-planning](https://github.com/c5xlabs/winter-context-planning)** — product and engineering planning
   governance
 - **[winter-github](https://github.com/c5xlabs/winter-github)** — GitHub issue tooling
-- **[winter-fleet-usage](https://github.com/c5xlabs/winter-fleet-usage)** — guidance for using Blizzard from this workspace
+- **[winter-fleet-usage](https://github.com/c5xlabs/winter-fleet-usage)** — guidance for using Blizzard from this
+  workspace
 - **[winter-service-tmux](https://github.com/paul-gross/winter-service-tmux)** — tmux service orchestration
 - **[winter-service-docker](https://github.com/paul-gross/winter-service-docker)** — Docker service orchestration
 - **[winter-service-process-compose](https://github.com/paul-gross/winter-service-process-compose)** — process-compose
