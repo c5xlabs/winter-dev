@@ -19,6 +19,7 @@ Declared in `.winter/config.toml` and managed by `winter ws init`:
   governance
 - **[winter-test-service](https://github.com/c5xlabs/winter-test-service)** — full-stack service fixture
 - **[winter-nvim](https://github.com/c5xlabs/winter-nvim)** — Neovim integration for winter workspaces
+- **[winter-docs](https://github.com/paul-gross/winter-docs)** — documentation site for the Winter framework
 - **[winter-workspace](https://github.com/c5xlabs/winter-workspace)** — the workspace framework (Rust CLI)
 - **[legacy-winter-context](https://github.com/paul-gross/winter-context)** — legacy Python conventions, exemplars,
   README guide; retained for development, not installed as governance

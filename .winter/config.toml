@@ -153,6 +153,10 @@ name = "winter-nvim"
 url = "git@github.com:c5xlabs/winter-nvim.git"
 
 [[project_repository]]
+name = "winter-docs"
+url = "git@github.com:paul-gross/winter-docs.git"
+
+[[project_repository]]
 name = "legacy-winter-context"
 url = "git@github.com:paul-gross/winter-context.git"
 extension = false
