@@ -94,7 +94,7 @@ path = ".winter/ext/winter-planning"
 
 [[standalone_repository]]
 name = "blizzard-usage"
-url = "git@github.com:paul-gross/blizzard-usage.git"
+url = "git@github.com:c5xlabs/winter-fleet-usage.git"
 path = ".winter/ext/usage"
 
 [[standalone_repository]]
