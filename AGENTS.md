@@ -15,6 +15,9 @@ Each of the following files declares fundamental pieces pertinent to every task 
 Before any call to the Blizzard fleet, read [context/blizzard-binding.md](./context/blizzard-binding.md): it selects
 this workspace's target and establishes your authority.
 
+Before changing this repository itself, rather than a project in it, read [CONTRIBUTING.md](./CONTRIBUTING.md) for how a
+change lands and [context/verification/index.md](./context/verification/index.md) for how it is verified.
+
 ## Winter CLI
 
 Run every workspace command as `winter workspace <command>`; `winter` starts the version pinned in
