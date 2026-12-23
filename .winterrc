@@ -1,2 +1,3 @@
 [versions]
-workspace = "0.1.0-rc.1"
+# `winter workspace` follows the pin in .winter/config.toml, which wins over this one; keep the two the same.
+workspace = "0.1.0-rc.2"

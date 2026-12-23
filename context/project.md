@@ -30,7 +30,7 @@ Provisioning and services need Docker with Compose v2, tmux, uv, Node with npm, 
 `winter workspace env export <env>` prints an environment's ports and URLs; `winter-test-service` serves its web app on
 `WTS_WEB_PORT` and its API on `WTS_API_PORT`.
 
-With Workspace 0.1.0-rc.1 the tmux services (api, web, worker) do not start, although `service up` reports success: the
-provider loads their variables through the retired `winter env` command. Until the pinned version fixes this, run one by
-hand from `<env>/` with its `cmd` from the [tmux manifest](../.winter/config/service-tmux/config.toml), after
-`eval "$(winter workspace env export <env> --resolve)"`.
+Start the services with `winter workspace service up <env> --wait`, which fails when the API or web app is not healthy
+in time. The worker has no health check, so confirm that its log advances with
+`winter workspace service logs <env>/worker`. Without `--wait`, a tmux service that exited at once still counts as
+started. Running `up` again does not revive a stopped one; `winter workspace service restart <env>/<service>` does.

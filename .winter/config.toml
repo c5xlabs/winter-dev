@@ -14,7 +14,7 @@ base_port = 6000
 ports_per_env = 20
 
 [versions]
-workspace = "0.1.0-rc.1"
+workspace = "0.1.0-rc.2"
 
 [model_tiers.fable]
 opencode = "openai/gpt-6.2-astra"
