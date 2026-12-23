@@ -24,7 +24,7 @@ Owed after changing `.winter/`, in a checkout that holds the change.
   completes both without a failure the change introduced.
 - Provisioning, ports, and services: also create a `tool:scratch-env`, provision it, and start its services. A pass
   shows each changed service answering on its own port, or its log advancing; `service up` can report success for a
-  service that did not start, as [project.md](../project.md#running-an-environment) explains.
+  service that did not start, as [the project context](../project/index.md#running-an-environment) explains.
 
 **Gap**: CI does not load the configuration, so nothing automated catches a mistake in it.
 

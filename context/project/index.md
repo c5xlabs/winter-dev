@@ -1,17 +1,20 @@
 # Project context — building winter, with winter
 
 This workspace develops the **winter** platform, its planning and governance, and the service test fixture. The
-authoritative project and standalone lists are in [`.winter/config.toml`](../.winter/config.toml); the
-[README](../README.md) describes their roles.
+authoritative project and standalone lists are in [`.winter/config.toml`](../../.winter/config.toml); the
+[README](../../README.md) describes their roles.
 
-Shared engineering governance comes from the `c5xlabs/winter-context` standalone at `.winter/ext/context`; its project
-checkout is for development. `legacy-winter-context` is not an active governance provider. Planning governance comes
-from the `winter-context-planning` standalone at `.winter/ext/context-planning`, and suite product planning is installed
-from the `winter-planning` standalone at `.winter/ext/winter-planning`; both project checkouts are for development.
-GitHub tooling is a standalone extension; service providers are built into the workspace CLI.
+Shared engineering governance comes from the `c5xlabs/winter-context` standalone at `.winter/ext/winter-context`; its
+project checkout is for development. Planning governance comes from the `winter-context-planning` standalone at
+`.winter/ext/winter-context-planning`, and suite product planning is installed from the `winter-planning` standalone at
+`.winter/ext/winter-planning`; both project checkouts are for development. GitHub tooling is a standalone extension;
+service providers are built into the workspace CLI.
 
-Personal extensions are declared in the gitignored `.winter/config.local.toml`. `winter-workflow` is optional, not a
-shared workspace dependency.
+The standalone list is the one [winter-fleet-dev](https://github.com/c5xlabs/winter-fleet-dev) installs, in the same
+order, so a change to it is made in both. Each folder under `.winter/ext/` is named for its repository. Fleet's own
+conventions, `winter-fleet-context`, are installed only there. `winter-strategy` is private, so a machine whose operator
+can read it declares it as a project in the gitignored `.winter/config.local.toml`; see the
+[README](../../README.md#private-repositories).
 
 ## Working across repos
 

@@ -1,8 +1,8 @@
 # This workspace's Blizzard binding
 
 Blizzard is the Winter Fleet that builds Winter. Read this before any call to it. Calls need an account on its tenant;
-nothing else in this workspace does. General product usage belongs to [blizzard-usage](../.winter/ext/usage/index.md);
-this page supplies the target and authority.
+nothing else in this workspace does. General product usage belongs to
+[blizzard-usage](../../.winter/ext/winter-fleet-usage/index.md); this page supplies the target and authority.
 
 ## Target and access
 
@@ -31,8 +31,8 @@ winter hub project get "$PROJECT" --tenant "$TENANT" --hub-url "$HUB_URL"
 
 The project slug is the recorded selector here; take its stable `project_id` from that read when an interface requires
 an ID. Do not invent one or reuse the Blizzard project's identity. Credentials and session tokens stay outside this
-repository. Follow the [usage connection guidance](../.winter/ext/usage/context/connection.md) for sign-in and access
-problems; a source or feature checkout is not an approved installed CLI.
+repository. Follow the [usage connection guidance](../../.winter/ext/winter-fleet-usage/context/connection.md) for
+sign-in and access problems; a source or feature checkout is not an approved installed CLI.
 
 ## Authority and machine ownership
 
@@ -46,7 +46,7 @@ runner-host access.
 
 Adding a repository to Winter's local configuration does not register it with the fleet. Do not create hub repository,
 source, or project links as a side effect of workspace setup. Follow the
-[cross-repo rules](./project.md#working-across-repos) when preparing or delivering Winter work; a landing does not
+[cross-repo rules](./index.md#working-across-repos) when preparing or delivering Winter work; a landing does not
 authorize a fleet deployment.
 
 ## Operator workflows

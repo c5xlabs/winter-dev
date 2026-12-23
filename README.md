@@ -16,7 +16,7 @@ developed in coordinated feature environments, and standalone extensions supply 
    exercising the environment.
 4. Work in `alpha/`. Each project repo is a worktree on branch `alpha`.
 
-See `AGENTS.md` and `context/project.md` for workspace conventions.
+See `AGENTS.md` and `context/project/index.md` for workspace conventions.
 
 ## 🌲 Project repos
 
@@ -31,8 +31,6 @@ Declared in `.winter/config.toml` and managed by `winter workspace setup`:
 - **[winter-nvim](https://github.com/c5xlabs/winter-nvim)** — Neovim integration for winter workspaces
 - **[winter-docs](https://github.com/paul-gross/winter-docs)** — the documentation site for Winter
 - **[winter-workspace](https://github.com/c5xlabs/winter-workspace)** — Winter Workspace (Rust CLI)
-- **[legacy-winter-context](https://github.com/paul-gross/winter-context)** — legacy Python conventions, exemplars,
-  README guide; retained for development, not installed as governance
 
 The names above are local checkout names. GitHub repositories and the installed `winter` command keep their own
 identities. Project source checkouts live in `projects/<name>/`; development happens in `<env>/<name>/` worktrees.
@@ -43,30 +41,31 @@ Standalone repos in `.winter/config.toml` are installed once under `.winter/ext/
 
 - **[winter-canon](https://github.com/c5xlabs/winter-canon)** — universal harness conventions
 - **[winter-context](https://github.com/c5xlabs/winter-context)** — shared engineering governance
-- **[winter-planning](https://github.com/c5xlabs/winter-planning)** — suite product planning
 - **[winter-context-planning](https://github.com/c5xlabs/winter-context-planning)** — product and engineering planning
   governance
+- **[winter-planning](https://github.com/c5xlabs/winter-planning)** — suite product planning
 - **[winter-github](https://github.com/c5xlabs/winter-github)** — GitHub issue tooling
+- **[winter-workflow](https://github.com/paul-gross/winter-workflow)** — build skills and agents
 - **[winter-fleet-usage](https://github.com/c5xlabs/winter-fleet-usage)** — guidance for using Winter Fleet from this
   workspace
 
-The Docker and tmux service providers are built into the workspace CLI.
+[winter-fleet-dev](https://github.com/c5xlabs/winter-fleet-dev) installs the same list in the same order, and adds
+Fleet's own conventions. The Docker and tmux service providers are built into the workspace CLI.
 
 `winter-context`, `winter-planning`, and `winter-context-planning` are both development projects and installed
 standalones; their installed copies are updated independently of feature worktrees.
 
-Personal extensions, and projects not everyone can access, belong in the gitignored `.winter/config.local.toml`. For
-example, to use [winter-workflow](https://github.com/paul-gross/winter-workflow) locally, add:
+### Private repositories
+
+The workspace works without this one. If you can read it, declare it in the gitignored `.winter/config.local.toml`:
 
 ```toml
-[[standalone_repository]]
-name = "winter-workflow"
-url = "git@github.com:paul-gross/winter-workflow.git"
-path = ".winter/ext/workflow"
+[[project_repository]]
+name = "winter-strategy"
+url = "git@github.com:c5xlabs/winter-strategy.git"
 ```
 
-Run `winter workspace setup` after changing the repository declarations. Workflow-specific agent model overrides also
-belong in the local config. The shared workspace does not require winter-workflow.
+Run `winter workspace setup` after changing the repository declarations.
 
 ## 🏔️ Relation to the products
 

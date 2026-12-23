@@ -3,14 +3,24 @@
 
 # Machine-local env-index registry — never committed (tracks index assignments per machine)
 /.winter/state.toml
-/.winter/workflows/
-/.winter/retrospectives/
 
 # Auto-managed by `winter workspace setup` — extension list imported from AGENTS.md
 /AGENTS.winter.md
 
 # User/machine-specific overrides imported from AGENTS.md
 /AGENTS.local.md
+
+# Per-session artifacts the winter-workflow skills generate (plans, phase docs, harness scores,
+# review manifests, retrospectives). Winter's own output, not repo deliverables, so this workspace
+# does not track them; see `winter-workflow:/methodology/artifact-storage.md`.
+/.winter/scores/
+/.winter/manifests/
+/.winter/workflows/
+/.winter/retrospectives/
+
+# Fleet-worker scratch files (drafts, notes) — the graph prompts route these to the directory
+# `winter workspace inspect path scratch` prints instead of loose files in environment roots.
+/.winter/scratch/
 
 # Records the fleet runner keeps beside the environments it prepares
 /.blizzard-manifests/

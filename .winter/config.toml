@@ -28,6 +28,11 @@ opencode = "openai/gpt-6.1-terra"
 [model_tiers.haiku]
 opencode = "openai/gpt-6-luna"
 
+# Dashboard: show every standalone below. A [tui.dashboard] table in .winter/config.local.toml
+# replaces this one instead of adding to it, so repeat what it should keep.
+[tui.dashboard]
+standalone_max_rows = 30
+
 # Env variable bands (see `winter workspace context env/export`).
 # The env-provisioner resolves these per scope and injects them into service
 # providers: workspace scope gets only the workspace band; a feature env gets the
@@ -72,38 +77,51 @@ WDV_POSTGRES_PORT      = "${WINTER_WORKSPACE_PORT_BASE+3}"
 injected_bytes = 100000
 reference_bytes = 100000
 
-[[standalone_repository]]
-name = "winter-context-planning"
-url = "git@github.com:c5xlabs/winter-context-planning.git"
-path = ".winter/ext/context-planning"
+# ---------------------------------------------------------------------------
+# Standalone repositories — winter extensions, cloned once under .winter/ext/, each in a
+# folder named for its repository. winter-dev and winter-fleet-dev share this list, in
+# this order; keep the two the same.
+# ---------------------------------------------------------------------------
 
 [[standalone_repository]]
 name = "winter-canon"
 url = "git@github.com:c5xlabs/winter-canon.git"
-path = ".winter/ext/canon"
+path = ".winter/ext/winter-canon"
 
 [[standalone_repository]]
 name = "winter-context"
 url = "git@github.com:c5xlabs/winter-context.git"
-path = ".winter/ext/context"
+path = ".winter/ext/winter-context"
 
-# Directory keeps the `winter-` prefix: winter-planning has no winter-ext.toml, so
-# its symlink prefix falls back to the directory name, and `planning` is already
-# claimed by winter-context-planning's manifest prefix.
+[[standalone_repository]]
+name = "winter-context-planning"
+url = "git@github.com:c5xlabs/winter-context-planning.git"
+path = ".winter/ext/winter-context-planning"
+
+# The suite's product intent. This is the installed copy agents load when planning; edits go
+# through a feature environment's worktree, never this copy.
 [[standalone_repository]]
 name = "winter-planning"
 url = "git@github.com:c5xlabs/winter-planning.git"
 path = ".winter/ext/winter-planning"
-
-[[standalone_repository]]
-name = "blizzard-usage"
-url = "git@github.com:c5xlabs/winter-fleet-usage.git"
-path = ".winter/ext/usage"
+load = "lazy"
+entry = ["README.md"]
 
 [[standalone_repository]]
 name = "winter-github"
 url = "git@github.com:c5xlabs/winter-github.git"
-path = ".winter/ext/github"
+path = ".winter/ext/winter-github"
+
+[[standalone_repository]]
+name = "winter-workflow"
+url = "git@github.com:paul-gross/winter-workflow.git"
+path = ".winter/ext/winter-workflow"
+
+# Keeps its former name, which `blizzard-usage:/…` references resolve by.
+[[standalone_repository]]
+name = "blizzard-usage"
+url = "git@github.com:c5xlabs/winter-fleet-usage.git"
+path = ".winter/ext/winter-fleet-usage"
 
 [[project_repository]]
 name = "winter"
@@ -137,11 +155,6 @@ url = "git@github.com:c5xlabs/winter-nvim.git"
 [[project_repository]]
 name = "winter-docs"
 url = "git@github.com:paul-gross/winter-docs.git"
-
-[[project_repository]]
-name = "legacy-winter-context"
-url = "git@github.com:paul-gross/winter-context.git"
-extension = false
 
 # ===========================================================================
 # Provisioning — `winter workspace provision <env>` lifecycle handlers

@@ -8,12 +8,14 @@ repositories carry no knowledge of winter; every piece of workspace configuratio
 
 Each of the following files declares fundamental pieces pertinent to every task and is imported eagerly:
 
-- IMPORTANT: @context/project.md — what this workspace develops, working across its repos, and running an environment
+- IMPORTANT: @context/project/index.md — what this workspace develops, working across its repos, and running an
+  environment
 - IMPORTANT: @AGENTS.winter.md — the winter-generated declaration of installed winter extensions
-- IMPORTANT: @AGENTS.local.md — the workspace's local settings
+- IMPORTANT: @AGENTS.local.md — this machine's local settings, where the file exists
 
-Before any call to the Blizzard fleet, read [context/blizzard-binding.md](./context/blizzard-binding.md): it selects
-this workspace's target and establishes your authority.
+Before any call to the Blizzard fleet, read
+[context/project/blizzard-binding.md](./context/project/blizzard-binding.md): it selects this workspace's target and
+establishes your authority.
 
 Before changing this repository itself, rather than a project in it, read [CONTRIBUTING.md](./CONTRIBUTING.md) for how a
 change lands and [context/verification/index.md](./context/verification/index.md) for how it is verified.
@@ -23,6 +25,10 @@ change lands and [context/verification/index.md](./context/verification/index.md
 Run every workspace command as `winter workspace <command>`; `winter` starts the version pinned in
 `.winter/config.toml`. Multi-repo operations — status, fetch, pull, connect, push, diff — go through it; single-repo
 work — staging, committing, resolving conflicts, interactive rebase — uses raw git.
+
+Some installed extensions still name the former CLI's commands, such as `winter ws status`, or its pages under
+`workspace:/context/winter/`. Neither exists here: find the current command with `winter workspace help` and its
+guidance with `winter workspace context topics`.
 
 <!-- dprint-ignore-start -->
 
