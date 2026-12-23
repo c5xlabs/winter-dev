@@ -28,6 +28,51 @@ opencode = "openai/gpt-6.1-terra"
 [model_tiers.haiku]
 opencode = "openai/gpt-6-luna"
 
+# winter-workflow's agents run as winter-fleet-dev runs them; keep the two the same.
+[agent_model_overrides.ice-carver]
+claude = { model = "opus", effort = "low" }
+codex = { effort = "low" }
+opencode = { effort = "low" }
+
+[agent_model_overrides.cold-reviewer]
+claude = { effort = "medium" }
+codex = { effort = "medium" }
+opencode = { effort = "medium" }
+
+[agent_model_overrides.plan-reviewer]
+claude = { effort = "medium" }
+codex = { effort = "medium" }
+opencode = { effort = "medium" }
+
+[agent_model_overrides.faceted-reviewer]
+claude = { effort = "medium" }
+codex = { effort = "medium" }
+opencode = { effort = "medium" }
+
+[agent_model_overrides.documentation-reviewer]
+claude = { effort = "low" }
+codex = { model = "gpt-6-luna", effort = "max" }
+opencode = { model = "openai/gpt-6-luna", effort = "max" }
+
+[agent_model_overrides.context-reviewer]
+claude = { effort = "low" }
+codex = { model = "gpt-6.1-terra", effort = "high" }
+opencode = { model = "openai/gpt-6.1-terra", effort = "high" }
+
+[agent_model_overrides.distiller]
+claude = { model = "opus", effort = "high" }
+codex = { model = "gpt-6.1-sol" }
+
+[agent_model_overrides.arctic-explorer]
+codex = { model = "gpt-6-luna" }
+
+[agent_model_overrides.backend-verifier]
+codex = { model = "gpt-6-luna" }
+
+[agent_model_overrides.frontend-verifier]
+claude = { model = "opus", effort = "low" }
+codex = { model = "gpt-6-luna" }
+
 # Dashboard: show every standalone below. A [tui.dashboard] table in .winter/config.local.toml
 # replaces this one instead of adding to it, so repeat what it should keep.
 [tui.dashboard]
