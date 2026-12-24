@@ -1,8 +1,8 @@
 # Project context — building winter, with winter
 
-This workspace develops the **winter** platform, its planning and governance, and the service test fixture. The
-authoritative project and standalone lists are in [`.winter/config.toml`](../../.winter/config.toml); the
-[README](../../README.md) describes their roles.
+This workspace develops the **winter** platform, its planning and governance, the C5X Labs websites, and the service
+test fixture. The authoritative project and standalone lists are in [`.winter/config.toml`](../../.winter/config.toml);
+the [README](../../README.md) describes their roles.
 
 Shared engineering governance comes from the `c5xlabs/winter-context` standalone at `.winter/ext/winter-context`; its
 project checkout is for development. Planning governance comes from the `winter-context-planning` standalone at
@@ -12,9 +12,12 @@ service providers are built into the workspace CLI.
 
 The standalone list is the one [winter-fleet-dev](https://github.com/c5xlabs/winter-fleet-dev) installs, in the same
 order, so a change to it is made in both. Each folder under `.winter/ext/` is named for its repository. Fleet's own
-conventions, `winter-fleet-context`, are installed only there. `winter-strategy` is private, so a machine whose operator
-can read it declares it as a project in the gitignored `.winter/config.local.toml`; see the
+conventions, `winter-fleet-context`, are installed only there. `winter-strategy` and `sites-infra` are private, so a
+machine whose operator can read them declares them as projects in the gitignored `.winter/config.local.toml`; see the
 [README](../../README.md#private-repositories).
+
+The documentation is still changed in `winter-docs`, which publishes it, although `sites` holds a copy. Read the
+`context/documentation.md` in `sites` before editing a documentation page there.
 
 ## Working across repos
 
@@ -25,7 +28,8 @@ can read it declares it as a project in the gitignored `.winter/config.local.tom
 - **Publish planning work to the repo that builds it.** Work planned in `winter-planning` is published to the GitHub
   repo of the code project that builds it, read from that project's `url` in `.winter/config.toml`. The `workspace`
   planning project is built in `c5xlabs/winter-workspace`, so its epics and slices are recorded as
-  `external: github:c5xlabs/winter-workspace#N`. Older records naming `paul-gross/winter#N` redirect; leave them.
+  `external: github:c5xlabs/winter-workspace#N`. The `c5xlabs` planning project is built in `c5xlabs/sites` and
+  `c5xlabs/sites-infra`. Older records naming `paul-gross/winter#N` redirect; leave them.
 
 ## Running an environment
 
