@@ -29,8 +29,7 @@ Declared in `.winter/config.toml` and managed by `winter workspace setup`:
   governance
 - **[winter-test-service](https://github.com/c5xlabs/winter-test-service)** — full-stack service fixture
 - **[winter-nvim](https://github.com/c5xlabs/winter-nvim)** — Neovim integration for winter workspaces
-- **[winter-docs](https://github.com/paul-gross/winter-docs)** — the documentation site for Winter
-- **[sites](https://github.com/c5xlabs/sites)** — the C5X Labs websites, where that documentation is moving
+- **[sites](https://github.com/c5xlabs/sites)** — the C5X Labs websites, with Winter's documentation
 - **[winter-workspace](https://github.com/c5xlabs/winter-workspace)** — Winter Workspace (Rust CLI)
 
 The names above are local checkout names. GitHub repositories and the installed `winter` command keep their own

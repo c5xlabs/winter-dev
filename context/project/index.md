@@ -16,8 +16,8 @@ conventions, `winter-fleet-context`, are installed only there. `winter-strategy`
 machine whose operator can read them declares them as projects in the gitignored `.winter/config.local.toml`; see the
 [README](../../README.md#private-repositories).
 
-The documentation is still changed in `winter-docs`, which publishes it, although `sites` holds a copy. Read the
-`context/documentation.md` in `sites` before editing a documentation page there.
+Winter's documentation is changed in `sites`, which publishes it at <https://winter.c5xlabs.com/docs/>. Read the
+`context/documentation.md` there before editing a documentation page.
 
 ## Working across repos
 
